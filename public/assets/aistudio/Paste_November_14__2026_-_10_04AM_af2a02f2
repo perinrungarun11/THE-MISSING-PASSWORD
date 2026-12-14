@@ -1,0 +1,1098 @@
+# Software Requirements Specification (SRS)
+
+## THE MISSING PASSWORD
+
+Interactive Reading Escape Room Platform | Version 1.0 | MVP Development Blueprint
+
+[The clockmaker's secret  | Fiction](https://images.openai.com/static-rsc-4/U9gfKaZJSEFnnQrlS-nZ3VnPnnYtvOS6hoxMJxPEgehKKabnsCzlb7_UYv03u6gtlJPryolmRviWxHNTgdpzHunJrjUG9JnCyLKHyO3Lhjk8IgJrsw9by8yHfs12d0GZ48EwAsaiMEtD_gYxuivduTEUpk4EJ5P-BcTsCGKUaes?purpose=inline)
+
+[vocal.media](https://vocal.media/fiction/the-clockmaker-s-secret-2yiq80hfm?utm_source=chatgpt.com)
+
+# THE MISSING PASSWORD
+
+READ. THINK. INVESTIGATE. UNLOCK.
+
+Full Platform
+
+Dark Mystery UI
+
+AI Assisted
+
+ระบบแพลตฟอร์มกลางสำหรับสร้างและจัดกิจกรรม Reading Escape Room หลายหน่วยการเรียนรู้
+
+เอกสารฉบับนี้กำหนดรายละเอียดเพื่อใช้พัฒนาเว็บแอปที่ใช้งานได้จริง โดยมีบทเรียนทดลองแรกคือ Unit 14: Lighthouse Ghost และออกแบบให้สามารถเพิ่ม Unit 13: April Fool! หรือบทอ่านอื่น ๆ ได้ในอนาคต โดยไม่ต้องเขียนระบบเกมใหม่
+
+หลักการพัฒนา: สร้างระบบหลักให้ครบก่อน แต่ไม่สร้างฟังก์ชันที่ซับซ้อนเกินความจำเป็นใน MVP
+
+# PART 1 — SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+
+## 1. Project Overview
+
+### 1.1 วัตถุประสงค์
+
+พัฒนาเว็บแอปเพื่อส่งเสริมทักษะการอ่านภาษาอังกฤษผ่านกระบวนการเรียนรู้แบบ Gamification และ Active Learning โดยเปลี่ยนบทอ่านภาษาอังกฤษให้เป็นภารกิจสืบสวนสอบสวนที่นักเรียนต้องใช้ทักษะการอ่านเพื่อแก้ปัญหาและปลดล็อกรหัสลับ
+
+### 1.2 กลุ่มผู้ใช้งาน
+
+| User Role     | สิทธิ์การใช้งาน                |
+| ------------- | ------------------------------ |
+| Administrator | จัดการระบบและผู้ดูแล           |
+| Teacher       | สร้างบทเรียน ภารกิจ และดูผล    |
+| Student       | อ่านบทความ เล่นเกม และสะสมรหัส |
+| Team          | ทำภารกิจร่วมกันในนามกลุ่ม      |
+
+### 1.3 ขอบเขต MVP
+
+ต้องมีใน MVP
+
+1. ระบบจัดการบทเรียนหลาย Unit
+2. ระบบอ่านบทความและ Vocabulary
+3. ระบบ Mission 5 ด่าน
+4. ระบบตรวจคำตอบอัตโนมัติ
+5. ระบบ Secret Code Collection
+6. ระบบ Final Unlock
+7. ระบบ Hint
+8. ระบบ AI ช่วยอธิบายและให้คำใบ้
+9. Teacher Dashboard
+10. ระบบบันทึกคะแนนและ Learning Analytics
+11. ระบบ Export ข้อมูล
+12. ระบบ Responsive สำหรับโทรศัพท์มือถือ
+
+## 2. Functional Requirements
+
+กำหนดรหัสความต้องการเพื่อใช้ตรวจสอบการพัฒนาและทดสอบระบบ
+
+### FR-01: Authentication & Session Management
+
+- นักเรียนเข้าร่วมผ่าน Mission Code
+- กรอกชื่อหรือรหัสนักเรียนและชื่อทีม
+- ครูเข้าสู่ระบบด้วยบัญชี Google ที่ได้รับอนุญาต
+- ระบบสร้าง Session ID สำหรับผู้เล่นแต่ละคนหรือแต่ละทีม
+- ป้องกันการเข้าถึงหน้าครูโดยไม่ได้รับอนุญาต
+- นักเรียนสามารถกลับมาทำกิจกรรมต่อได้โดยใช้ Session เดิม
+
+### FR-02: Activity Management
+
+ครูสามารถ:
+
+- สร้างกิจกรรมใหม่
+- แก้ไขและลบกิจกรรม
+- กำหนดชื่อ Unit และระดับชั้น
+- เพิ่มบทอ่านและคำแปล
+- กำหนดเวลาเล่น
+- กำหนดรหัสกิจกรรม
+- ตั้งค่า Final Password
+- เปิดหรือปิดกิจกรรม
+
+### FR-03: Reading Room
+
+นักเรียนสามารถ:
+
+- อ่านเนื้อหาที่แบ่งเป็น Paragraph
+- เปิดหรือปิดคำแปลภาษาไทย
+- ดูคำศัพท์และความหมาย
+- กดดูคำอธิบายเพิ่มเติม
+- เลือกอ่านทีละ Paragraph หรือทั้งเรื่อง
+
+### FR-04: Mission System
+
+ระบบต้องรองรับภารกิจอย่างน้อย 5 ประเภทหลัก
+
+| Mission   | รูปแบบ          | ทักษะ                           |
+| --------- | --------------- | ------------------------------- |
+| Mission 1 | Vocabulary Hunt | Context Clues                   |
+| Mission 2 | Main Idea       | Main Idea & Paragraph           |
+| Mission 3 | True or False   | General Understanding           |
+| Mission 4 | Evidence Hunt   | Reading for Details & Inference |
+| Mission 5 | Timeline Puzzle | Sequencing                      |
+
+ต้องสามารถเพิ่มคำถามในแต่ละด่านได้มากกว่าหนึ่งข้อ และกำหนดคะแนนผ่านแยกตามด่านได้
+
+### FR-05: Answer Validation
+
+- ตรวจคำตอบฝั่ง Server
+- รองรับ Multiple Choice, True/False, Fill in the Blanks, Sequencing, Evidence Selection และ Short Answer
+- แสดงผลถูกหรือผิดทันที
+- จำกัดจำนวนครั้งในการตอบได้
+- กำหนดคะแนนตามจำนวนครั้งที่ตอบได้
+- บันทึกประวัติการตอบทุกครั้ง
+
+สำหรับ Short Answer ควรใช้คำตอบที่ครูกำหนดและเกณฑ์ตรวจแบบยืดหยุ่นที่ทดสอบแล้ว ไม่ควรให้ AI ตัดสินคะแนนเพียงอย่างเดียว
+
+### FR-06: Secret Code Collection
+
+- เมื่อผ่านภารกิจ ระบบมอบรหัสตามที่ครูกำหนด
+- แสดงรหัสที่ได้รับในหน้า Collection
+- บันทึกเวลาที่ได้รับ
+- ป้องกันการรับรหัสซ้ำ
+- ไม่เปิดเผยรหัสที่ยังไม่ได้รับ
+
+### FR-07: Final Unlock
+
+- แสดงช่องกรอกรหัสสุดท้าย
+- ตรวจสอบกับ Final Password ฝั่ง Server
+- ต้องผ่านเงื่อนไขภารกิจที่กำหนดก่อน
+- แสดง Access Denied เมื่อรหัสผิด
+- แสดง Access Granted เมื่อรหัสถูก
+- บันทึกเวลาที่ปลดล็อกสำเร็จ
+- ป้องกันการปลดล็อกโดยการเรียก URL หรือส่งคำขอโดยไม่ผ่านเงื่อนไข
+
+### FR-08: Hint System
+
+ระบบคำใบ้ 3 ระดับ
+
+| ระดับ  | ลักษณะคำใบ้                  |
+| ------ | ---------------------------- |
+| Hint 1 | ชี้แนะแนวคิด                 |
+| Hint 2 | ระบุ Paragraph ที่เกี่ยวข้อง |
+| Hint 3 | ชี้ข้อความสำคัญที่ควรพิจารณา |
+
+ครูกำหนด Hint ได้เองทุกข้อ และระบบบันทึกจำนวนครั้งที่ใช้
+
+### FR-09: AI Learning Assistant
+
+AI ต้องทำหน้าที่เป็นผู้ช่วยการเรียนรู้ ไม่ใช่ผู้เฉลยข้อสอบ
+
+ความสามารถ:
+
+- อธิบายคำศัพท์
+- อธิบายประโยคภาษาอังกฤษ
+- ยกตัวอย่างการใช้คำศัพท์
+- อธิบายความแตกต่างของคำที่ใกล้เคียงกัน
+- ให้คำใบ้ตามบทอ่าน
+- แนะนำ Paragraph ที่ควรกลับไปอ่าน
+- สร้างคำถามฝึกเพิ่มเติมจากบทอ่าน
+
+ข้อกำหนดสำคัญ:
+
+- ใช้เนื้อหาบทอ่านของกิจกรรมเป็นบริบท
+- ห้ามเปิดเผย Answer Key และ Final Password
+- ห้ามส่งข้อมูลส่วนบุคคลของนักเรียนไปยัง AI
+- จำกัดจำนวนคำขอ AI ต่อผู้เล่น
+- มีระบบสำรองเมื่อ AI ใช้งานไม่ได้
+- API Key ต้องเก็บฝั่ง Server ไม่อยู่ใน JavaScript ของหน้าเว็บ
+
+### FR-10: Teacher Dashboard
+
+ครูสามารถดู:
+
+- จำนวนกิจกรรม
+- จำนวนผู้เข้าร่วม
+- จำนวนผู้ผ่าน
+- คะแนนเฉลี่ย
+- เวลาที่ใช้เฉลี่ย
+- คะแนนรายภารกิจ
+- คำถามที่นักเรียนตอบผิดมากที่สุด
+- การใช้ Hint
+- การใช้ AI
+- รายงานรายบุคคลและรายกลุ่ม
+
+### FR-11: Learning Analytics
+
+ระบบต้องจัดเก็บข้อมูลที่ใช้วิเคราะห์พัฒนาการอ่าน เช่น
+
+- Mission Accuracy
+- Overall Score
+- Attempts
+- Time on Task
+- Hint Usage
+- AI Usage
+- Completion Rate
+
+### FR-12: Export & Reporting
+
+- Export CSV
+- Export Excel โดยดาวน์โหลดไฟล์ CSV ที่เปิดด้วย Excel ได้
+- รายงานคะแนนรายบุคคล
+- รายงานคะแนนรายกลุ่ม
+- รายงานภาพรวมกิจกรรม
+
+## 3. Non-Functional Requirements
+
+| ด้าน            | ข้อกำหนด                                                |
+| --------------- | ------------------------------------------------------- |
+| Usability       | ใช้งานง่าย นักเรียนไม่ต้องมีทักษะด้านเทคโนโลยีสูง       |
+| Responsive      | รองรับมือถือ แท็บเล็ต และคอมพิวเตอร์                    |
+| Performance     | โหลดข้อมูลและตอบสนองอย่างเหมาะสมกับการใช้งานในห้องเรียน |
+| Security        | ตรวจคำตอบและสิทธิ์ฝั่ง Server                           |
+| Reliability     | บันทึกข้อมูลอย่างสม่ำเสมอและป้องกันข้อมูลซ้ำ            |
+| Maintainability | เพิ่ม Unit ใหม่ได้โดยไม่แก้โครงสร้างระบบหลัก            |
+| Accessibility   | อ่านง่าย สีตัดกัน และรองรับการใช้งานด้วยคีย์บอร์ด       |
+| Scalability     | ออกแบบแยกข้อมูลและส่วนประมวลผลเพื่อรองรับการขยายในอนาคต |
+
+หมายเหตุ: Google Apps Script และ Google Sheets มีข้อจำกัดด้านโควตา การทำงานพร้อมกัน และเวลาในการประมวลผล จึงต้องทดสอบด้วยจำนวนผู้ใช้จริงก่อนนำไปใช้กับห้องเรียนขนาดใหญ่
+
+# PART 2 — SYSTEM ARCHITECTURE
+
+## 4. Technology Stack
+
+[Html, Css And Javascript Logo - Html5 Css3 Js Logo Clipart - Large Size Png Image - PikPng](https://images.openai.com/static-rsc-4/1DjmK_YnFLiSH0Joy6t6gYdONG99gbTGzsUCKl9NF9xn1rqRNUpWjpKB5_-uJR2WsyVFHNyryZCz34PFpg7gQCbYZfatXbmvBeibsCogxTI5mmGdJHedmyaTRj9_0f60udWlJ6d_ZW5ICoZC0-CpoSAd7ZW8EY-AvTMZfKnYe5I?purpose=inline)
+
+Frontend
+
+#### HTML5 + CSS3 + JavaScript
+
+สร้างหน้าจอและระบบเกมแบบ Interactive
+
+[File:Google Apps Script.svg - Wikimedia Commons](https://images.openai.com/static-rsc-4/jq2V3smUp_NjBOwLn0Glh5VRHzmntwupkPFteC2iGuc5qnHv7zOmQPXSdAKLDAEsmXevNPfAB2QPDYBYt2BlfeNlqpgHIdjmeGVd-Nbv9rzXABwRPETVc7yPah_HtaOfeBkudoe3r8tGGjjwTdc07oCDn0AQhpkVvWI6wlBENWI?purpose=inline)
+
+Backend
+
+#### Google Apps Script
+
+ตรวจคำตอบ จัดการ Session ประมวลผลข้อมูล และเรียก AI
+
+[Google Sheets 2025 | Precios y opiniones del Software](https://images.openai.com/static-rsc-4/5zOM9c0tjzm6nUWWsSHDshvo0DqRh2BLYlNCRxP3rKxn-Bg29X6Di74lB0O-YsBb-Gd3BYHkIHC6mNyx2B_8kGLIlzM5rlrvMbWeOxiYa_Gt2cD_1x-xI3_plwx7E6wOB351HNCpHIL5UfNQ5XDzh_7Xx62gm9ffb1yK6r4jc18?purpose=inline)
+
+Database
+
+#### Google Sheets
+
+จัดเก็บกิจกรรม คำถาม คะแนน และผลการเล่น
+
+[7+ Google Gemini Logo PNG & SVG Vectors HD Quality](https://images.openai.com/static-rsc-4/EmR9-S1uefad8BFAhHxwcM1P9TFpJ0Ojhg3B5rOLAFbx7j743Jpz0bObokKTWCO53TF6Cc-5GwqkrftmDAZ4JWoVQFud-QxiJ7uInGw1JhFQp3AgGUaLStqy0njPcXayJ7EJ4tfAs4P9-pzbkW7UmmJDWVDEEjD_BAcFD9ivEM4?purpose=inline)
+
+AI Engine
+
+#### Gemini API
+
+ผู้ช่วยอธิบายภาษาและสร้างคำใบ้
+
+### 4.1 Architecture Diagram
+
+### 4.2 หลักการรักษาความปลอดภัย
+
+1. แยก Student Mode และ Teacher Mode
+2. ตรวจสิทธิ์ครูจากบัญชีที่อนุญาต
+3. ไม่ส่งเฉลยและรหัสผ่านไปยัง Browser
+4. ตรวจคะแนนและเงื่อนไขการผ่านฝั่ง Apps Script
+5. ใช้ Session Token แบบสุ่มและมีอายุการใช้งาน
+6. ป้องกันการส่งคำตอบซ้ำด้วย Submission ID
+7. ใช้ LockService ในจุดที่มีการเขียนข้อมูลพร้อมกัน
+8. จำกัดการเรียก AI และการเดารหัสผ่าน
+9. เก็บ API Key ใน Script Properties
+10. บันทึกประวัติการเปลี่ยนแปลงข้อมูลสำคัญ
+
+ข้อควรตัดสินใจด้าน Deployment: หากใช้ Apps Script Web App ที่ Execute as Owner ระบบจะเข้าถึงข้อมูลด้วยสิทธิ์เจ้าของสคริปต์ จึงต้องควบคุมการตรวจสอบสิทธิ์เองอย่างรัดกุม และทดสอบรูปแบบการเผยแพร่กับบัญชีโรงเรียนก่อนใช้งานจริง
+
+# PART 3 — DATABASE DESIGN
+
+## 5. Google Sheets Database Schema
+
+แนะนำให้สร้าง Google Spreadsheet ชื่อ `TMP_DATABASE` และแบ่งเป็น 10 Sheets เพื่อให้รองรับ MVP และขยายได้ในอนาคต
+
+Database Structure
+
+| Sheet        | หน้าที่    | ข้อมูลสำคัญ                         |
+| ------------ | ---------- | ----------------------------------- |
+| Users        | ผู้ใช้งาน  | UserID, Email, Role                 |
+| Activities   | กิจกรรม    | ActivityID, Title, Unit, Status     |
+| Passages     | บทอ่าน     | PassageID, Paragraph, English, Thai |
+| Vocabulary   | คำศัพท์    | Word, Meaning, Example              |
+| Missions     | ภารกิจ     | MissionID, Type, Order              |
+| Questions    | คำถาม      | QuestionID, Question, Options       |
+| AnswerKeys   | เฉลย       | Answer, SecretCode, PassScore       |
+| Participants | ผู้เล่น    | PlayerID, TeamName, SessionID       |
+| Results      | ผลการเล่น  | Score, Attempts, Status, Time       |
+| AI_Logs      | ประวัติ AI | PromptType, Usage, Timestamp        |
+
+### 5.1 รายละเอียดฟิลด์ข้อมูล
+
+Activities
+
+| Field         | ตัวอย่าง         |
+| ------------- | ---------------- |
+| ActivityID    | ACT014           |
+| Title         | Lighthouse Ghost |
+| Unit          | Unit 14          |
+| Level         | M.5              |
+| MissionCode   | LIGHT14          |
+| TimeLimit     | 40               |
+| FinalPassword | เก็บฝั่ง Server  |
+| Status        | Published        |
+
+Missions
+
+| Field        | ตัวอย่าง        |
+| ------------ | --------------- |
+| MissionID    | ACT014-M01      |
+| ActivityID   | ACT014          |
+| MissionTitle | Vocabulary Hunt |
+| MissionType  | VOCABULARY      |
+| Order        | 1               |
+| PassScore    | 80              |
+| SecretCode   | 5               |
+
+Questions
+
+| Field        | ตัวอย่าง              |
+| ------------ | --------------------- |
+| QuestionID   | Q001                  |
+| MissionID    | ACT014-M01            |
+| QuestionType | MULTIPLE_CHOICE       |
+| QuestionText | What is a lighthouse? |
+| OptionA-D    | ตัวเลือก              |
+| Points       | 10                    |
+| Hint1-3      | คำใบ้                 |
+
+AnswerKeys
+
+| Field           | รายละเอียด          |
+| --------------- | ------------------- |
+| QuestionID      | รหัสคำถาม           |
+| CorrectAnswer   | เฉลย                |
+| AcceptedAnswers | คำตอบที่ยอมรับ      |
+| SecretCode      | รหัสที่ได้จากภารกิจ |
+| Explanation     | คำอธิบายเฉลย        |
+
+ไม่ควรให้ชีต AnswerKeys ถูกเรียกผ่าน API สำหรับ Student Mode โดยตรง
+
+Results
+
+| Field       | รายละเอียด          |
+| ----------- | ------------------- |
+| ResultID    | รหัสผลการเล่น       |
+| PlayerID    | รหัสผู้เล่น         |
+| ActivityID  | กิจกรรม             |
+| MissionID   | ภารกิจ              |
+| Score       | คะแนน               |
+| Attempts    | จำนวนครั้งที่ตอบ    |
+| HintUsed    | จำนวนคำใบ้          |
+| AIUsed      | จำนวนครั้งที่ใช้ AI |
+| StartedAt   | เวลาเริ่ม           |
+| CompletedAt | เวลาสิ้นสุด         |
+| Status      | สถานะ               |
+
+### 5.2 ความสัมพันธ์ของข้อมูล
+
+ข้อแนะนำ: ใช้ ID เป็นตัวเชื่อมข้อมูลทุกชีต ไม่ใช้ชื่อกิจกรรมหรือชื่อผู้เล่นเป็น Primary Key เพราะอาจมีชื่อซ้ำหรือมีการเปลี่ยนชื่อภายหลัง
+
+# PART 4 — SITEMAP
+
+## 6. โครงสร้างเว็บไซต์
+
+ออกแบบให้มี 2 พื้นที่หลัก ได้แก่ Student Portal และ Teacher Portal
+
+### 6.1 รายละเอียดหน้าเว็บ
+
+| รหัส | หน้า                       | สิทธิ์   |
+| ---- | -------------------------- | -------- |
+| P01  | Landing Page               | ทุกคน    |
+| P02  | Join Mission               | นักเรียน |
+| P03  | Mission Briefing           | นักเรียน |
+| P04  | Reading Room               | นักเรียน |
+| P05  | Vocabulary Bank            | นักเรียน |
+| P06  | Mission Room               | นักเรียน |
+| P07  | Puzzle Challenge           | นักเรียน |
+| P08  | Code Collection            | นักเรียน |
+| P09  | Final Unlock               | นักเรียน |
+| P10  | Mission Completed          | นักเรียน |
+| P11  | Teacher Login              | ครู      |
+| P12  | Teacher Dashboard          | ครู      |
+| P13  | Activity Management        | ครู      |
+| P14  | Activity Builder           | ครู      |
+| P15  | Passage Editor             | ครู      |
+| P16  | Mission & Question Builder | ครู      |
+| P17  | Student Management         | ครู      |
+| P18  | Learning Analytics         | ครู      |
+| P19  | Settings                   | ครู      |
+
+# PART 5 — WIREFRAME DESIGN
+
+## 7. Design System: Dark Mystery
+
+กำหนดอัตลักษณ์การออกแบบให้เหมือนเกมสืบสวนสอบสวน ไม่ใช่เว็บแบบฝึกหัดทั่วไป
+
+Color Palette
+
+Background
+
+\#101522
+
+Panel
+
+\#1B2435
+
+Accent
+
+\#F59E0B
+
+Success
+
+\#22C55E
+
+Typography
+
+- หัวข้อ: ตัวอักษร Sans Serif หนา
+- เนื้อหา: อ่านง่าย รองรับภาษาไทยและอังกฤษ
+- ตัวเลขรหัส: Monospace
+
+UI Elements
+
+- Card มุมโค้ง
+- เส้นขอบสีเทาเข้ม
+- Accent สีส้มทอง
+- Animation แบบประตูล็อกและแสงไฟ
+- Progress Bar แสดงความก้าวหน้า
+
+## 7.1 Landing Page
+
+[Back To School Reading Jackpot! | Adventures in Literacy Land](https://images.openai.com/static-rsc-4/hO9HKOYzMHTxJh2l27Y81-j7k6sb_isgz5YmN47gqCqYmKREdDrQz-MJ0tP-ielCv0CJ4fkg7xRCxqq16B7rsp_l1NBXa7D5WNUJPHupmbFU6zTspXzYF2ZwTYrtMTaftZ8IXdCEAVWje6g_sByM6V5t-SUpn7wQcn1ICd4r8V4?purpose=inline)
+
+[adventuresinliteracyland.com](https://www.adventuresinliteracyland.com/2014/08/back-to-school-reading-jackpot.html?utm_source=chatgpt.com)
+
+โครงสร้างหน้าจอ:
+
+```
+┌──────────────────────────────────────┐
+│  THE MISSING PASSWORD       [ABOUT]  │
+│                                      │
+│          [LIGHTHOUSE IMAGE]          │
+│                                      │
+│       THE MISSING PASSWORD           │
+│   READ. THINK. INVESTIGATE. UNLOCK.  │
+│                                      │
+│       ENTER YOUR MISSION CODE        │
+│          [____________]              │
+│                                      │
+│           [ START MISSION ]          │
+│                                      │
+│         TEACHER LOGIN                │
+└──────────────────────────────────────┘
+```
+
+## 7.2 Student Join Mission
+
+[Online Escape Room - The Escape Game Unlocked](https://images.openai.com/static-rsc-4/lz6dT_wr9QKKV_VstFpcOqHTXdQ31TnVgjjoBpv8uIvU6L1KPrWEipSvHk5SdGd6Hv7hrp6u_off4ax8Qg3reUw7-exbENfRwTKWZLfuvVctSaDVVgxucId_o9w7ReBYgDp5FkiAKYkphIOL0A7xNvNJBmigyDNE1HJn9lTZNEI?purpose=inline)
+
+[theescapegame.com](https://theescapegame.com/unlocked/?utm_source=chatgpt.com)
+
+```
+┌──────────────────────────────────────┐
+│          JOIN THE MISSION             │
+│                                      │
+│  Mission Code                        │
+│  [ LIGHT14________________]           │
+│                                      │
+│  Student Name                        │
+│  [_______________________]           │
+│                                      │
+│  Team Name                           │
+│  [_______________________]           │
+│                                      │
+│       [ ENTER MISSION ]               │
+└──────────────────────────────────────┘
+```
+
+## 7.3 Mission Briefing
+
+[Obsidian Moon is a Lovecraftian noir detective game about moving bits of paper around your desk and making sure you've got enough money for whiskey and beans | PC Gamer](https://images.openai.com/static-rsc-4/aYJni41-skgXftrAhn55mlgSDd_MHLcOIMOiSd6j8mLLb_1vQn9bgEsISifAQ5zc7t4B5LnEqGIAEw-MdrsrZa02WyoDttDepu0zY0iB5qjcn3_3pd49W5S_yNNssZUH0BGGiur2-VmWylMsI981ADJXsThl9zstGDVuXJhIqqI?purpose=inline)
+
+[pcgamer.com](https://www.pcgamer.com/games/puzzle/obsidian-moon-is-a-lovecraftian-noir-detective-game-about-moving-bits-of-paper-around-your-desk-and-making-sure-youve-got-enough-money-for-whiskey-and-beans/?utm_source=chatgpt.com)
+
+```
+┌──────────────────────────────────────┐
+│ CASE FILE NO. 014                    │
+│ LIGHTHOUSE GHOST                     │
+│                                      │
+│  [LIGHTHOUSE PHOTO]                  │
+│                                      │
+│  A mysterious light appears in       │
+│  an abandoned lighthouse...          │
+│                                      │
+│  OBJECTIVE                           │
+│  Solve 5 missions and find the       │
+│  missing password.                  │
+│                                      │
+│  TIME LIMIT: 40 MINUTES              │
+│                                      │
+│        [ ACCEPT MISSION ]             │
+└──────────────────────────────────────┘
+```
+
+## 7.4 Reading Room
+
+[Linguacafe](https://images.openai.com/static-rsc-4/ITPJByEwoSfZ-Nl21-4mcEIDt5Q9odhhIUNsAFaudX9YQNSAieZKT7jf-gTk4k9j00KP-uM4w1g76XNJ9wVKV-kI0n-RLGEFNhaBOWWJBhxBJakal2ZqLDF94hFMMGxfCAd1ZkjLnR0I7TOKjFh1Xaonshz4EljjXS56upAP1pg?purpose=inline)
+
+[simjanos-dev.github.io](https://simjanos-dev.github.io/LinguaCafeHome/?utm_source=chatgpt.com)
+
+```
+┌──────────────────────────────────────┐
+│ LIGHTHOUSE GHOST       [PROGRESS 0%] │
+├──────────────────────────────────────┤
+│ READING PASSAGE                      │
+│                                      │
+│ Paragraph 1                          │
+│ Many people think it is silly...     │
+│                                      │
+│ Paragraph 2                          │
+│ There is a lighthouse on Lake...     │
+│                                      │
+│ [THAI TRANSLATION] [VOCABULARY]      │
+│                                      │
+│ [AI EXPLAIN]                         │
+│                                      │
+│         [ GO TO MISSIONS ]            │
+└──────────────────────────────────────┘
+```
+
+คำศัพท์ที่กดเลือกได้จะเปิด Pop-up เช่น
+
+```
+┌──────────────────────────┐
+│ MYSTERIOUS               │
+│ ลึกลับ / น่าพิศวง        │
+│                          │
+│ Something difficult      │
+│ to explain or understand │
+│                          │
+│ [ASK AI]       [CLOSE]   │
+└──────────────────────────┘
+```
+
+## 7.5 Mission Room
+
+[Mysterium by Plug In Digital](https://images.openai.com/static-rsc-4/ErFj0JVr4JOzSVWTtO9xlQO3FiOg7BKpcYUgzURi2zQSGzcJUt4ShKS6NUqbCcD4SxHxBin1ipSug698gTHQGWnyjo5sDsBLXb7Y5MR8p5J3sD_w0-W4FZEBoUPgjPa8dGOywNdxwYVhB3mOVzDGF4w3W122YtIleWF6xY2JHGc?purpose=inline)
+
+[plugindigital.itch.io](https://plugindigital.itch.io/mysterium?utm_source=chatgpt.com)
+
+```
+┌──────────────────────────────────────┐
+│        INVESTIGATION ROOM            │
+│                                      │
+│  [01] VOCABULARY HUNT      [OPEN]     │
+│  [02] MAIN IDEA            [LOCKED]   │
+│  [03] TRUE OR FALSE        [LOCKED]   │
+│  [04] EVIDENCE HUNTER      [LOCKED]   │
+│  [05] TIMELINE PUZZLE      [LOCKED]   │
+│                                      │
+│  PROGRESS: 0/5                       │
+│                                      │
+│  SECRET CODES: _ _ _ _ _             │
+└──────────────────────────────────────┘
+```
+
+การปลดล็อกภารกิจถัดไปให้เป็นไปตามลำดับโดยอัตโนมัติ หรือครูสามารถตั้งค่าให้เล่นแบบอิสระได้ในภายหลัง
+
+## 7.6 Puzzle Challenge
+
+[The Librarian’s Last Watch](https://images.openai.com/static-rsc-4/Qd1fa8o35KfxNY7Sk9LfaKBq_Mw_j1NprHbzu7sXKX6IubGL3mU9Q76kgfDTLh0ro8EMDTpDZz31exQXn30ovE3g6AlDq6aetNCflJlPaBjtS7TdlFtCByROTvv6nFvJa2zG_KhnKEgUP-ExCCKxitVkqZddvJ2QIa9OFPLWB2A?purpose=inline)
+
+[enghub.pro](https://enghub.pro/the-librarians-last-watch?utm_source=chatgpt.com)
+
+```
+┌──────────────────────────────────────┐
+│ MISSION 01: VOCABULARY HUNT          │
+│ QUESTION 01/05                       │
+│                                      │
+│ What does mysterious mean?           │
+│                                      │
+│ A. Easy to understand                │
+│ B. Difficult to explain              │
+│ C. Very dangerous                    │
+│ D. Extremely beautiful               │
+│                                      │
+│ [SUBMIT ANSWER]                      │
+│                                      │
+│ [HINT 1] [HINT 2] [HINT 3]            │
+│                                      │
+│ AI LEARNING ASSISTANT [ASK]           │
+└──────────────────────────────────────┘
+```
+
+เมื่อส่งคำตอบ:
+
+- ถูก: แสดง Correct Answer และคำอธิบาย
+- ผิด: แสดง Try Again และคำใบ้
+- ผ่านเกณฑ์: แสดง Mission Completed และได้รับรหัส
+
+## 7.7 Secret Code Collection
+
+[Numberle: Numerical Puzzle Game | Playgama](https://images.openai.com/static-rsc-4/54lXUles-6Wb3ZHICcT2I0QfO189cvvTUpk8oPCHYbN2r15Ew16zTBerIal5qXN6kEJKs4DSCltsG2x4zzeVxPiA8xVnSlDVYy3pjLZdjkPB7BoqXkibJs4eA8FevKf_9XuAgMsGv33EsbNus0IJTeDpwF38oZFrrXMfYDNuvSM?purpose=inline)
+
+[playgama.com](https://playgama.com/game/numberle?utm_source=chatgpt.com)
+
+```
+┌──────────────────────────────────────┐
+│        SECRET CODE COLLECTION        │
+│                                      │
+│   [ 5 ] [ ? ] [ ? ] [ ? ] [ ? ]       │
+│                                      │
+│    M1   M2   M3   M4   M5            │
+│                                      │
+│   COMPLETE ALL MISSIONS              │
+│   TO REVEAL THE PASSWORD             │
+└──────────────────────────────────────┘
+```
+
+## 7.8 Final Unlock
+
+[Escape Room Lisbon | Escape Hunt](https://images.openai.com/static-rsc-4/EF68rlEA7-ChUIxCWzFKuwVcNPj7XaCRDnAcr01Us4bZ0WoleEaEOHcqZ14Ws4FRX5le7Trb_-WTPJZmm12Yiy7mDscX3roDe2OpOtCehDNBtT7CEb5lXO00K50IZDAcR2bKADwMjRkk3jPGl7QQYlyMHlzBqlPWQcmZErGp4wU?purpose=inline)
+
+[escapehunt.com](https://escapehunt.com/pt/lisbon/en/?utm_source=chatgpt.com)
+
+```
+┌──────────────────────────────────────┐
+│             FINAL UNLOCK             │
+│                                      │
+│             [LOCK ICON]              │
+│                                      │
+│       ENTER THE PASSWORD             │
+│                                      │
+│         [_] [_] [_] [_] [_]           │
+│                                      │
+│            [ UNLOCK ]                │
+│                                      │
+│         ACCESS DENIED                │
+│                                      │
+└──────────────────────────────────────┘
+```
+
+## 7.9 Mission Completed
+
+[Eeek's Vault - Machine Rythm LLC](https://images.openai.com/static-rsc-4/DdtAcDWxy7SUyBQi7U8MuSzPtkcgc-txyr75QL8Bgfh8T6tEFEHq5yYRqf7mZUbbsNsC0E6lDvC-yybCmO1ILpRSOmYg6OGQafzHBdeG3vBZJm3Z2WdyCVqm86mZoyOwJFo-mPNAjIGZQAKQSIK6GN0zYL89uGO0IqPtDtzaEHg?purpose=inline)
+
+[eeeksvault.com](https://eeeksvault.com/?utm_source=chatgpt.com)
+
+```
+┌──────────────────────────────────────┐
+│          ACCESS GRANTED              │
+│                                      │
+│         MISSION COMPLETED!           │
+│                                      │
+│          [TROPHY IMAGE]              │
+│                                      │
+│  TEAM: DETECTIVE TEAM                 │
+│  SCORE: 85/100                       │
+│  TIME: 32:45                         │
+│  HINTS USED: 2                       │
+│                                      │
+│         [VIEW REPORT]                │
+└──────────────────────────────────────┘
+```
+
+## 7.10 Teacher Dashboard
+
+[Smart - Bootstrap 5 Material Design Admin Dashboard Template for University, School & Colleges by redstartheme](https://images.openai.com/static-rsc-4/GJSGXOFt5oCBozqHrJHEhbCMu4mV5YwufGkjrrdWH78vWzbx-Tlmi43pJ8mSuRFNs-unOJW0xT7PHDnXjCAPK76uv2DnUWVY5rQMcH0n0yw05G8A-x3XF1vu6zOt0ViP2pXVCIODveJvegiSP0yRAyOsE475hkVCSeChU7SKghA?purpose=inline)
+
+[themeforest.net](https://themeforest.net/item/smart-bootstrap-4-admin-dashboard-template-for-university-school-colleges/21188679?utm_source=chatgpt.com)
+
+```
+┌────────────────────────────────────────────────┐
+│ THE MISSING PASSWORD       TEACHER DASHBOARD   │
+├─────────────┬──────────────────────────────────┤
+│ DASHBOARD   │  OVERVIEW                        │
+│ ACTIVITIES  │                                  │
+│ BUILDER     │  [ACTIVITIES] [STUDENTS]          │
+│ STUDENTS    │  [AVG SCORE]  [COMPLETED]         │
+│ ANALYTICS   │                                  │
+│ SETTINGS    │  PERFORMANCE CHART               │
+│             │                                  │
+│             │  MISSION RESULTS TABLE           │
+│             │                                  │
+│             │  [EXPORT REPORT]                 │
+└─────────────┴──────────────────────────────────┘
+```
+
+### 7.11 Activity Builder
+
+[Coursera Dashboard Design by MindInventory UI/UX for MindInventory on Dribbble](https://images.openai.com/static-rsc-4/sJbhhKYFXgcwwlL07n3AMaqJb1ENbv7duNf4L4ad6ShUbEtbBDGJPTBsNMny-8UV1ZPd9vx6e5Zc3hV1pP7y68i_OAnC0783zsDAP0gEYoDZVH0vn3nINDEsySEgnqIhAmgay0MxpDQLmp6F0d0u-Na_ckH86WDsDKpUzubXqqY?purpose=inline)
+
+[dribbble.com](https://dribbble.com/shots/22632028-Coursera-Dashboard-Design?utm_source=chatgpt.com)
+
+```
+┌───────────────────────────────────────────────┐
+│ CREATE NEW ACTIVITY                            │
+├───────────────────────────────────────────────┤
+│ Activity Information                           │
+│ Title: [____________________________]         │
+│ Unit:  [________]  Level: [_________]          │
+│                                               │
+│ Reading Passage                                │
+│ [ ADD PARAGRAPH ]                              │
+│                                               │
+│ Vocabulary                                     │
+│ [ ADD WORD ]                                   │
+│                                               │
+│ Missions                                       │
+│ [MISSION 1] [MISSION 2] [MISSION 3]            │
+│ [MISSION 4] [MISSION 5]                        │
+│                                               │
+│ Answer Key / Secret Code                       │
+│ Final Password                                 │
+│                                               │
+│ [SAVE DRAFT] [PREVIEW] [PUBLISH]              │
+└───────────────────────────────────────────────┘
+```
+
+# PART 6 — MISSION DESIGN: UNIT 14 LIGHTHOUSE GHOST
+
+## 8. ตัวอย่างการนำระบบไปใช้จริง
+
+บทเรียนแรกต้องใช้ข้อมูลจากเอกสาร Unit 14 ที่ให้ไว้ โดยจัดภารกิจให้สอดคล้องกับแบบฝึก Vocabulary, In Other Words, General Understanding, In Detail และ In Focus
+
+[Lighthouse in Rough Water During Sunset](https://images.openai.com/static-rsc-4/cF8JdELytX2NUqLxspemJse-eZyYqMYJhHoXlM3akgqb_EvFBV7X059Hq7WywrtHlP570RgT9lmsPjzHaFYeJNVacMH_Ry8nJM1_1VgI9RJG-hfTyT8ya3YWHodvMcJg-W3k3QCibwYYOt0WIOXbTCvRPBUaeE1EGpIxusWNfJ6Qf9Y3jc2ckZZq_LqYCvT8?purpose=inline)
+
+CASE FILE 014
+
+Lighthouse Ghost
+
+5 Missions
+
+English Reading
+
+Team Investigation
+
+Objective: Investigate the mysterious lighthouse and discover the truth about George's ghost.
+
+### Mission 1 — Vocabulary Hunt
+
+อ้างอิงแบบฝึก Vocabulary A และ B
+
+- heart attack
+- tower
+- lighthouse
+- ghost
+- reflection
+- haunted
+- cottage
+- complained
+- residents
+- flashes
+
+รูปแบบ: เติมคำและจับคู่ความหมายจากบริบท
+
+### Mission 2 — Main Idea Detective
+
+อ้างอิง In Other Words A และ B
+
+- เลือกวัตถุประสงค์หลักของบทอ่าน
+- จับคู่หัวข้อกับ Paragraph
+- ระบุข้อมูลสำคัญของแต่ละย่อหน้า
+
+### Mission 3 — Truth or Hoax?
+
+อ้างอิง General Understanding
+
+- ตรวจสอบ True / False ทั้ง 4 ข้อ
+- ต้องกลับไปอ่านเนื้อหาเพื่อยืนยัน
+- อธิบายเหตุผลของคำตอบ
+
+### Mission 4 — Evidence Hunter
+
+อ้างอิง In Detail
+
+- ค้นหาสถานที่ตั้ง Lighthouse
+- ค้นหาสถานที่ที่ Lorraine และ George เคยอาศัย
+- ระบุผู้ที่มาเยี่ยม Lighthouse
+- ระบุคำอธิบายเกี่ยวกับแสงไฟ
+- วิเคราะห์เหตุผลที่ชาวบ้านไม่รังเกียจหากผีคือ George
+
+### Mission 5 — Timeline Puzzle
+
+อ้างอิง In Focus
+
+เรียงเหตุการณ์ตามเนื้อเรื่อง 6 เหตุการณ์
+
+1. Lorraine and George lived beside the lighthouse.
+2. George died.
+3. A little girl visited the lighthouse.
+4. She climbed to the top of the tower.
+5. She came down laughing.
+6. She saw a photograph of George and recognized him.
+
+หมายเหตุ: ลำดับตัวอย่างนี้ต้องปรับตามประโยคจริงในแบบฝึกหัดและตรวจสอบกับบทอ่านก่อนนำเข้าระบบ
+
+### ระบบรหัสลับ
+
+ครูสามารถกำหนด Secret Code ของแต่ละภารกิจได้ใน Answer Key โดยระบบจะมอบรหัสเมื่อผ่านเกณฑ์เท่านั้น ไม่ควรฝังรหัสไว้ในหน้าเว็บ
+
+# PART 7 — API & BACKEND SPECIFICATION
+
+## 9. โครงสร้าง Backend
+
+แนะนำให้แยกไฟล์ Apps Script ตามหน้าที่ ไม่เขียนทุกอย่างรวมไว้ใน `Code.gs`
+
+| File                | หน้าที่                    |
+| ------------------- | -------------------------- |
+| Code.gs             | เริ่มต้น Web App           |
+| Router.gs           | จัดการหน้าเว็บ             |
+| AuthService.gs      | ตรวจสอบสิทธิ์              |
+| ActivityService.gs  | จัดการกิจกรรม              |
+| ReadingService.gs   | ดึงบทอ่าน                  |
+| MissionService.gs   | จัดการภารกิจ               |
+| AnswerService.gs    | ตรวจคำตอบ                  |
+| CodeService.gs      | จัดการรหัสลับ              |
+| HintService.gs      | จัดการคำใบ้                |
+| AIService.gs        | เชื่อมต่อ AI               |
+| AnalyticsService.gs | คำนวณสถิติ                 |
+| ExportService.gs    | ส่งออกรายงาน               |
+| DatabaseService.gs  | อ่านและเขียน Google Sheets |
+| Validation.gs       | ตรวจสอบข้อมูล              |
+| Config.gs           | ตั้งค่าระบบ                |
+
+ไฟล์ HTML:
+
+- `Index.html`
+- `Student.html`
+- `Teacher.html`
+- `Reading.html`
+- `Mission.html`
+- `Puzzle.html`
+- `Unlock.html`
+- `Dashboard.html`
+- `Builder.html`
+- `Styles.html`
+- `Scripts.html`
+
+### 9.1 Backend Actions
+
+| Action            | หน้าที่                  |
+| ----------------- | ------------------------ |
+| joinMission       | เข้าร่วมกิจกรรม          |
+| getActivity       | โหลดรายละเอียดกิจกรรม    |
+| getPassage        | โหลดบทอ่าน               |
+| getVocabulary     | โหลดคำศัพท์              |
+| getMissions       | โหลดภารกิจที่เปิดให้เล่น |
+| submitAnswer      | ส่งคำตอบ                 |
+| getHint           | ขอคำใบ้                  |
+| askAI             | เรียก AI Assistant       |
+| getCollectedCodes | โหลดรหัสที่ได้รับ        |
+| unlockFinal       | ตรวจสอบรหัสสุดท้าย       |
+| getResults        | ดึงผลการเล่น             |
+| createActivity    | สร้างกิจกรรม             |
+| updateActivity    | แก้ไขกิจกรรม             |
+| publishActivity   | เผยแพร่กิจกรรม           |
+| getAnalytics      | ดึงข้อมูลวิเคราะห์       |
+| exportResults     | ส่งออกรายงาน             |
+
+การเรียก Backend ผ่าน `google.script.run` ต้องมี Success Handler และ Failure Handler ทุกจุดสำคัญ พร้อมตรวจสอบสิทธิ์และข้อมูลทุกครั้งที่เรียก Server
+
+### 9.2 ตัวอย่างการทำงานของระบบตรวจคำตอบ
+
+### 9.3 AI Assistant Architecture
+
+AI ต้องแยกจากระบบตรวจคำตอบอย่างชัดเจน
+
+แนวทาง Prompt:
+
+- ตอบเฉพาะคำถามที่เกี่ยวกับภาษาอังกฤษและบทอ่าน
+- ให้คำอธิบายระดับภาษาเหมาะกับนักเรียน ม.5
+- ไม่เปิดเผยคำตอบของโจทย์ที่ยังไม่ได้ทำ
+- ให้คำใบ้ทีละขั้น
+- ไม่สร้างข้อมูลที่ไม่มีอยู่ในบทอ่านโดยอ้างว่าเป็นข้อเท็จจริง
+- หากข้อมูลไม่เพียงพอ ให้แจ้งว่าไม่พบข้อมูลในบทอ่าน
+
+# PART 8 — DEVELOPMENT ROADMAP
+
+## 10. แผนพัฒนา MVP ที่สมบูรณ์
+
+ผมเสนอให้แบ่งการพัฒนาเป็น 6 Sprint โดยให้ได้ระบบที่ทดลองเล่นได้จริงในทุกช่วง
+
+## Development Timeline
+
+ตัวอย่างแผนดำเนินงาน 6 สัปดาห์ โดยปรับได้ตามเวลาพัฒนา
+
+1. Week 1 — Foundation
+   - สร้าง Google Sheets Database
+   - ตั้งค่า Apps Script
+   - สร้างโครงสร้างหน้าเว็บ
+   - ตั้งค่า Dark Theme
+
+     Foundation
+2. Week 2 — Student Portal
+   - Join Mission
+   - Mission Briefing
+   - Reading Room
+   - Vocabulary Bank
+
+     Reading System
+3. Week 3 — Game Engine
+   - Mission Builder
+   - ระบบคำถาม 6 รูปแบบ
+   - ตรวจคำตอบ
+   - Secret Code Collection
+   - Final Unlock
+
+     Core Game
+4. Week 4 — Teacher Dashboard
+   - ระบบ Login
+   - Activity Management
+   - Question Builder
+   - จัดการ Answer Key
+
+     Management
+5. Week 5 — AI & Analytics
+   - Hint System
+   - AI Assistant
+   - Dashboard Analytics
+   - Export Report
+
+     Smart Learning
+6. Week 6 — Testing & Deployment
+   - ทดสอบทุกฟังก์ชัน
+   - ทดสอบมือถือ
+   - ทดสอบข้อมูลพร้อมกัน
+   - ตรวจสอบความปลอดภัย
+   - ทดลองกับนักเรียนจริง
+
+     MVP Release
+
+## 11. Acceptance Criteria — เกณฑ์ตรวจรับระบบ
+
+ระบบจะถือว่าพร้อมใช้งานเมื่อผ่านการทดสอบต่อไปนี้
+
+| Test ID | รายการทดสอบ      | เกณฑ์ผ่าน                        |
+| ------- | ---------------- | -------------------------------- |
+| TC01    | นักเรียนเข้าร่วม | เข้าร่วมด้วย Mission Code ได้    |
+| TC02    | Reading          | แสดงบทอ่านครบทุกย่อหน้า          |
+| TC03    | Vocabulary       | แสดงความหมายถูกต้อง              |
+| TC04    | Mission          | เล่นครบ 5 ด่านได้                |
+| TC05    | Answer           | ตรวจคำตอบถูกต้อง                 |
+| TC06    | Secret Code      | ได้รหัสเมื่อผ่านเกณฑ์            |
+| TC07    | Final Unlock     | ปลดล็อกได้เฉพาะรหัสที่ถูกต้อง    |
+| TC08    | Hint             | แสดงคำใบ้ตามลำดับ                |
+| TC09    | AI               | อธิบายภาษาได้และไม่เฉลยรหัส      |
+| TC10    | Teacher          | สร้างและแก้ไขบทเรียนได้          |
+| TC11    | Analytics        | คะแนนและเวลาแสดงถูกต้อง          |
+| TC12    | Export           | ส่งออกรายงานได้                  |
+| TC13    | Security         | นักเรียนไม่สามารถเข้าถึงเฉลย     |
+| TC14    | Recovery         | กลับมาเล่นต่อได้หลังโหลดหน้าใหม่ |
+
+### 11.1 Test Scenario ที่ต้องทดสอบจริง
+
+1. นักเรียนตอบถูกและได้รับรหัส
+2. นักเรียนตอบผิดหลายครั้งและใช้ Hint
+3. นักเรียนพยายามเข้าถึง Final Unlock โดยยังไม่ผ่านภารกิจ
+4. นักเรียนกรอกรหัสผิด
+5. นักเรียนกดส่งคำตอบซ้ำ
+6. นักเรียนรีเฟรชหน้าจอระหว่างทำกิจกรรม
+7. นักเรียนสองกลุ่มส่งคำตอบพร้อมกัน
+8. AI API ใช้งานไม่ได้
+9. ครูแก้ไขบทเรียนขณะที่มีนักเรียนกำลังเล่น
+10. ครูเปิดรายงานและตรวจสอบคะแนนย้อนหลัง
+
+## 12. Security, Privacy & Data Governance
+
+ส่วนนี้สำคัญมาก เพราะระบบจะเก็บข้อมูลนักเรียนและผลการเรียน
+
+ข้อกำหนด:
+
+- เก็บข้อมูลเท่าที่จำเป็น เช่น รหัสนักเรียน ชื่อทีม และผลการทำกิจกรรม
+- หลีกเลี่ยงการเก็บข้อมูลอ่อนไหว
+- จำกัดสิทธิ์การเข้าถึงข้อมูลครู
+- ไม่เปิดเผยข้อมูลคะแนนรายบุคคลต่อสาธารณะ
+- กำหนดระยะเวลาการเก็บรักษาข้อมูล
+- มีระบบสำรองข้อมูล Google Sheets
+- ปฏิบัติตามนโยบายคุ้มครองข้อมูลส่วนบุคคลและนโยบายของโรงเรียน
+- แจ้งวัตถุประสงค์การเก็บข้อมูลและแนวทางใช้ AI แก่นักเรียนตามความเหมาะสม
+
+ประเด็นทางเทคนิคที่ต้องระวัง
+
+Google Sheets ไม่ใช่ฐานข้อมูลธุรกรรมเต็มรูปแบบ จึงต้องมีการจัดการการเขียนข้อมูลพร้อมกัน การป้องกันข้อมูลซ้ำ และการสำรองข้อมูล โดยเฉพาะเมื่อมีนักเรียนทั้งห้องส่งคำตอบในเวลาเดียวกัน
+
+# PART 9 — MVP SCOPE & PRIORITY
+
+## 13. จัดลำดับความสำคัญของฟังก์ชัน
+
+ผมแนะนำให้แบ่งเป็น 3 ระดับ
+
+| Priority | ฟังก์ชัน              | การตัดสินใจ                 |
+| -------- | --------------------- | --------------------------- |
+| P0       | Student Portal        | ต้องมี                      |
+| P0       | Reading Room          | ต้องมี                      |
+| P0       | 5 Missions            | ต้องมี                      |
+| P0       | Answer Validation     | ต้องมี                      |
+| P0       | Final Unlock          | ต้องมี                      |
+| P0       | Teacher Login         | ต้องมี                      |
+| P0       | Activity Builder      | ต้องมี                      |
+| P0       | Results               | ต้องมี                      |
+| P1       | Hint System           | ต้องมีใน MVP                |
+| P1       | Analytics             | ต้องมีใน MVP                |
+| P1       | AI Assistant          | ต้องมีใน MVP แบบจำกัดขอบเขต |
+| P1       | Export Report         | ต้องมีใน MVP                |
+| P2       | Leaderboard           | ระยะถัดไป                   |
+| P2       | Advanced Gamification | ระยะถัดไป                   |
+| P2       | Voice Reading         | ระยะถัดไป                   |
+| P2       | AI Question Generator | ระยะถัดไป                   |
+
+ข้อแตกต่างที่สำคัญคือ MVP นี้จะไม่ใช่เพียงเกมตัวอย่าง แต่ต้องเป็นระบบที่ครูสร้างกิจกรรมใหม่ได้และสามารถใช้งานซ้ำกับบทเรียนอื่นได้
+
+## 14. Definition of Done
+
+ก่อนประกาศเปิดใช้งาน MVP ต้องมีครบ 5 ข้อ
+
+- นักเรียนสามารถทำกิจกรรม Lighthouse Ghost จนจบได้
+- ครูสามารถสร้างกิจกรรมใหม่โดยไม่แก้โค้ดหลัก
+- ระบบบันทึกคะแนนและผลการเล่นจริง
+- ระบบ AI และ Hint ทำงานภายใต้ข้อจำกัดที่กำหนด
+- ผ่านการทดสอบความปลอดภัยและการใช้งานพร้อมกัน
+
+# PART 10 — IMPLEMENTATION HANDOFF
+
+## 15. สิ่งที่ต้องสร้างจริงในขั้นตอนแรก
+
+เพื่อไม่ให้การพัฒนาสะดุด ผมเสนอให้เริ่มสร้างชิ้นงานตามลำดับนี้
+
+## Development Deliverables
+
+01
+
+Google Sheets Database Template
+
+สร้างไฟล์ฐานข้อมูล 10 ชีต พร้อมหัวตารางและความสัมพันธ์ของข้อมูล
+
+02
+
+Apps Script Backend
+
+สร้างระบบเชื่อมฐานข้อมูล ตรวจคำตอบ จัดการ Session และ Final Unlock
+
+03
+
+Student Portal
+
+สร้างหน้าจอเกมครบตั้งแต่ Join Mission จนถึง Mission Completed
+
+04
+
+Teacher Dashboard
+
+สร้างระบบจัดการบทเรียนและ Question Builder
+
+05
+
+AI & Analytics
+
+เชื่อม AI Assistant ระบบคำใบ้ และรายงานผล
+
+06
+
+Deployment & Testing
+
+เผยแพร่เว็บแอปและทดสอบการใช้งานจริง
+
+## 16. ข้อสรุปการตัดสินใจด้านผลิตภัณฑ์
+
+ผมขอกำหนดขอบเขตการพัฒนาที่เราจะยึดเป็นหลักดังนี้
+
+| รายการ       | ข้อกำหนดที่เลือก             |
+| ------------ | ---------------------------- |
+| Product      | THE MISSING PASSWORD         |
+| Platform     | Multi-Unit Platform          |
+| Design       | Dark Mystery                 |
+| First Unit   | Lighthouse Ghost             |
+| Backend      | Google Apps Script           |
+| Database     | Google Sheets                |
+| AI           | Gemini API                   |
+| Student Mode | ไม่ต้องสมัครสมาชิก           |
+| Teacher Mode | Google Account Authorization |
+| Game Engine  | 5 Missions + Final Unlock    |
+| Analytics    | Individual & Team            |
+| Deployment   | Google Apps Script Web App   |
+
+ข้อเสนอสำคัญ: อย่าเริ่มจากการเขียนหน้าเว็บให้สวยก่อน แต่ให้สร้างฐานข้อมูลและระบบตรวจคำตอบให้ถูกต้องก่อน เพราะสองส่วนนี้เป็นหัวใจของแพลตฟอร์ม หากฐานข้อมูลดี การเพิ่ม Unit 15, Unit 16 หรือบทอ่านใหม่จะง่ายขึ้นมาก
+
+## ขั้นตอนถัดไปที่ผมแนะนำ
+
+เริ่มจากสร้าง Phase 1: Database + Backend + Student Portal โดยผมสามารถจัดทำ Google Sheets Template พร้อมข้อมูล Lighthouse Ghost และเขียนโค้ด Google Apps Script/HTML/CSS/JavaScript แบบแยกไฟล์ให้ครบเป็นชุดที่นำไปติดตั้งและทดสอบได้จริง จากนั้นจึงต่อ Teacher Dashboard, AI และ Analytics ตาม SRS ฉบับนี้ครับ

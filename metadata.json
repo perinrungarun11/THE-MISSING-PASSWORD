@@ -1,0 +1,8 @@
+{
+  "name": "THE MISSING PASSWORD",
+  "description": "Interactive Reading Escape Room Platform แพลตฟอร์มเกมฝึกอ่านภาษาอังกฤษแบบถอดรหัสลับ",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
